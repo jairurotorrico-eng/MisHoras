@@ -17,8 +17,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
@@ -115,17 +117,12 @@ private fun DayDetailContent(
 
         EstimationCard(dayExtraPay = state.dayExtraPay)
 
-        Button(
-            onClick = onSave,
-            enabled = !state.saving,
-            modifier = Modifier.fillMaxWidth().height(56.dp)
-        ) {
-            Text(
-                text = if (state.existed) "Actualizar día" else "Guardar día",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium
-            )
-        }
+        SaveButton(
+            existed = state.existed,
+            hasChanges = state.hasChanges,
+            saving = state.saving,
+            onSave = onSave
+        )
 
         TextButton(
             onClick = onMarkNotWorked,
@@ -134,6 +131,55 @@ private fun DayDetailContent(
         ) {
             Text("No trabajé hoy", fontSize = 14.sp)
         }
+    }
+}
+
+@Composable
+private fun SaveButton(
+    existed: Boolean,
+    hasChanges: Boolean,
+    saving: Boolean,
+    onSave: () -> Unit
+) {
+    // Tres estados: día nuevo, ya apuntado sin cambios, ya apuntado con cambios.
+    val alreadySaved = existed && !hasChanges
+
+    val colors = if (alreadySaved) {
+        ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+            // Aunque esté deshabilitado, mantenemos el tono "hecho" (verde) en vez de gris.
+            disabledContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+            disabledContentColor = MaterialTheme.colorScheme.onTertiaryContainer
+        )
+    } else {
+        ButtonDefaults.buttonColors()
+    }
+
+    Button(
+        onClick = onSave,
+        // Si ya está apuntado y no hay cambios, no hay nada que guardar.
+        enabled = !saving && !alreadySaved,
+        colors = colors,
+        modifier = Modifier.fillMaxWidth().height(56.dp)
+    ) {
+        if (alreadySaved) {
+            Icon(
+                imageVector = Icons.Outlined.CheckCircle,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp)
+            )
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(
+            text = when {
+                alreadySaved -> "Día apuntado"
+                existed -> "Actualizar día"
+                else -> "Guardar día"
+            },
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium
+        )
     }
 }
 

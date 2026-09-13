@@ -15,6 +15,8 @@ data class HomeUiState(
     val daysWorked: Int,
     val extrasPay: Double,
     val daysByShift: Map<Shift, Int>,
+    // true si el día de hoy ya tiene registro (trabajado o "no trabajé")
+    val todayLogged: Boolean,
     val salaryBreakdown: SalaryBreakdown?,
     val loading: Boolean = false
 ) {
@@ -28,6 +30,7 @@ data class HomeUiState(
             daysWorked = 0,
             extrasPay = 0.0,
             daysByShift = emptyMap(),
+            todayLogged = false,
             salaryBreakdown = null,
             loading = true
         )

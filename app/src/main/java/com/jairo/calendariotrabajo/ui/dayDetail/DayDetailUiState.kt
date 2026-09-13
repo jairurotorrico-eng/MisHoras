@@ -19,6 +19,8 @@ data class DayDetailUiState(
     val autoFullExtra: Boolean = false,
     val dayExtraPay: Double = 0.0,
     val existed: Boolean = false,
+    // true cuando el día ya estaba guardado y se ha editado algo desde entonces
+    val hasChanges: Boolean = false,
     val loading: Boolean = true,
     val saving: Boolean = false,
     val savedAndDone: Boolean = false

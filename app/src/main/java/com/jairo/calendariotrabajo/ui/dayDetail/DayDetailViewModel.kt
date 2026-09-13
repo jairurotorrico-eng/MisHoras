@@ -35,6 +35,15 @@ class DayDetailViewModel(
 
     private var currentRates: SalaryRatesEntity? = null
 
+    // Foto de los valores tal y como se guardaron, para saber si hay cambios sin guardar.
+    private data class Snapshot(
+        val shift: Shift?,
+        val hours: Double,
+        val isHoliday: Boolean,
+        val isFullExtraDay: Boolean
+    )
+    private var savedSnapshot: Snapshot? = null
+
     init {
         loadInitial()
     }
@@ -77,7 +86,19 @@ class DayDetailViewModel(
                 loading = false
             )
         }
+
+        // Si el día ya estaba guardado, recordamos sus valores para detectar cambios.
+        savedSnapshot = existing?.let {
+            Snapshot(it.shift, it.hours, it.isHoliday, it.isFullExtraDay)
+        }
+
         recomputeExtra()
+    }
+
+    // Se llama tras cada edición: recalcula el pago extra y si hay cambios pendientes.
+    private fun onFieldChanged() {
+        recomputeExtra()
+        recomputeChanges()
     }
 
     private fun recomputeExtra() {
@@ -85,6 +106,16 @@ class DayDetailViewModel(
         val state = _uiState.value
         val extra = computeDayExtra(state, rates)
         _uiState.update { it.copy(dayExtraPay = extra) }
+    }
+
+    private fun recomputeChanges() {
+        val snap = savedSnapshot ?: return
+        val s = _uiState.value
+        val changed = s.shift != snap.shift ||
+                s.hours != snap.hours ||
+                s.isHoliday != snap.isHoliday ||
+                s.isFullExtraDay != snap.isFullExtraDay
+        _uiState.update { it.copy(hasChanges = changed) }
     }
 
     private fun computeDayExtra(state: DayDetailUiState, rates: SalaryRatesEntity): Double {
@@ -104,22 +135,22 @@ class DayDetailViewModel(
 
     fun setShift(shift: Shift) {
         _uiState.update { it.copy(shift = shift) }
-        recomputeExtra()
+        onFieldChanged()
     }
 
     fun changeHours(delta: Double) {
         _uiState.update { it.copy(hours = (it.hours + delta).coerceIn(0.0, 24.0)) }
-        recomputeExtra()
+        onFieldChanged()
     }
 
     fun setHoliday(value: Boolean) {
         _uiState.update { it.copy(isHoliday = value) }
-        recomputeExtra()
+        onFieldChanged()
     }
 
     fun setFullExtraDay(value: Boolean) {
         _uiState.update { it.copy(isFullExtraDay = value) }
-        recomputeExtra()
+        onFieldChanged()
     }
 
     fun save() = viewModelScope.launch {
