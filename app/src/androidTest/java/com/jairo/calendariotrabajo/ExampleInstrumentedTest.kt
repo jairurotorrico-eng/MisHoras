@@ -19,6 +19,8 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.jairo.calendariotrabajo", appContext.packageName)
+        // El packageName en tiempo de ejecución es el applicationId (build.gradle.kts),
+        // no el namespace, que sigue siendo com.jairo.calendariotrabajo.
+        assertEquals("com.jairo.mishoras", appContext.packageName)
     }
 }

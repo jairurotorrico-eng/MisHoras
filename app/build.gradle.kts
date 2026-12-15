@@ -9,7 +9,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.jairo.calendariotrabajo"
+        applicationId = "com.jairo.mishoras"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
