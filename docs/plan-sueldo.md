@@ -108,6 +108,7 @@ Neto, IRPF, Seguridad Social, otros importes fijos, plus de domingo, formación,
 - Home: "Bruto estimado", sin líquido. Si falta configurar, "Configura tu sueldo".
 - Las horas esperadas salen del ajuste semanal, también con 37,5 h.
 - El Historial sigue mostrando 6 meses, pero cada uno con su tarifa.
+- Los meses sin ningún día apuntado no muestran sueldo: con sueldo fijo saldría entero aunque aún no se usara la app.
 - Commit: `Use new payroll calculation in summary screens`
 
 ### Paso 8 - Detalle del día
@@ -142,7 +143,7 @@ Neto, IRPF, Seguridad Social, otros importes fijos, plus de domingo, formación,
 - [x] 1. Rama y plan
 - [x] 2. Modelo
 - [x] 3. Cálculo por horas
-- [ ] 4. Sueldo fijo, tarifas con fecha y vista previa
+- [x] 4. Sueldo fijo, tarifas con fecha y vista previa
 - [ ] 5. Guardar tarifas
 - [ ] 6. Pantalla "Tu sueldo"
 - [ ] 7. Home, Calendario e Historial

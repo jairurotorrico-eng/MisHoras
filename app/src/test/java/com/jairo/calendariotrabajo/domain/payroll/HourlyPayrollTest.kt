@@ -18,6 +18,9 @@ class HourlyPayrollTest {
     private val december = YearMonth.of(2026, 12)
     private val january = YearMonth.of(2027, 1)
 
+    private fun calculate(days: List<PayrollDay>, rates: PayRates, month: YearMonth) =
+        calcularNomina(days, listOf(rates), month)
+
     // Lunes de una semana que cae entera en diciembre.
     private val monday = LocalDate.of(2026, 12, 7)
 
@@ -40,7 +43,7 @@ class HourlyPayrollTest {
             PayrollDay(monday.plusDays(2), DayType.BAJA)
         )
 
-        val result = calcularNomina(days, rates, december)
+        val result = calculate(days, rates, december)
 
         assertEquals(0, result.daysWorked)
         assertEquals(Money.ZERO, result.grossTotal)
@@ -48,7 +51,7 @@ class HourlyPayrollTest {
 
     @Test
     fun `una semana de 40 h es toda normal`() {
-        val result = calcularNomina(run(monday, 5), rates, december)
+        val result = calculate(run(monday, 5), rates, december)
 
         assertEquals(40 * 60, result.regularMinutes)
         assertEquals(0, result.extraMinutes)
@@ -57,7 +60,7 @@ class HourlyPayrollTest {
 
     @Test
     fun `en una semana de 48 h hay 8 extra`() {
-        val result = calcularNomina(run(monday, 6), rates, december)
+        val result = calculate(run(monday, 6), rates, december)
 
         assertEquals(40 * 60, result.regularMinutes)
         assertEquals(8 * 60, result.extraMinutes)
@@ -70,7 +73,7 @@ class HourlyPayrollTest {
         // 45 h y 35 h: suman 80, pero la primera semana tiene 5 extra.
         val days = run(monday, 5, hours = 9.0) + run(monday.plusWeeks(1), 5, hours = 7.0)
 
-        val result = calcularNomina(days, rates, december)
+        val result = calculate(days, rates, december)
 
         assertEquals(75 * 60, result.regularMinutes)
         assertEquals(5 * 60, result.extraMinutes)
@@ -82,8 +85,8 @@ class HourlyPayrollTest {
         val days = run(LocalDate.of(2026, 12, 28), 4, hours = 9.0) +
             worked(LocalDate.of(2027, 1, 2), hours = 9.0)
 
-        val dec = calcularNomina(days, rates, december)
-        val jan = calcularNomina(days, rates, january)
+        val dec = calculate(days, rates, december)
+        val jan = calculate(days, rates, january)
 
         assertEquals(Money(36_000), dec.grossTotal)
         assertEquals(0, dec.extraMinutes)
@@ -106,7 +109,7 @@ class HourlyPayrollTest {
     fun `un dia pagado como extra no gasta horas del tope`() {
         val days = listOf(worked(monday, paidAsExtra = true)) + run(monday.plusDays(1), 5)
 
-        val result = calcularNomina(days, rates, december)
+        val result = calculate(days, rates, december)
 
         assertEquals(40 * 60, result.regularMinutes)
         assertEquals(8 * 60, result.extraMinutes)
@@ -118,8 +121,8 @@ class HourlyPayrollTest {
         val perHour = rates.copy(nightPlus = NightPlus.PerHour(Price(20_000)))
         val perNight = rates.copy(nightPlus = NightPlus.PerNight(Price(250_000)))
 
-        val hourResult = calcularNomina(days, perHour, december)
-        val nightResult = calcularNomina(days, perNight, december)
+        val hourResult = calculate(days, perHour, december)
+        val nightResult = calculate(days, perNight, december)
 
         assertEquals(Money(12_000), hourResult.extraPay)
         assertEquals(Money(1_600), hourResult.nightPay) // 8 h x 2 €
@@ -132,14 +135,14 @@ class HourlyPayrollTest {
     fun `el plus de noche solo se suma al turno de noche`() {
         val withPlus = rates.copy(nightPlus = NightPlus.PerNight(Price(250_000)))
 
-        val result = calcularNomina(run(monday, 3), withPlus, december)
+        val result = calculate(run(monday, 3), withPlus, december)
 
         assertEquals(Money.ZERO, result.nightPay)
     }
 
     @Test
     fun `admite jornadas de 37,5 h`() {
-        val result = calcularNomina(run(monday, 5), rates.copy(weeklyMinutes = 2250), december)
+        val result = calculate(run(monday, 5), rates.copy(weeklyMinutes = 2250), december)
 
         assertEquals(2250, result.regularMinutes)
         assertEquals(150, result.extraMinutes)
@@ -153,7 +156,7 @@ class HourlyPayrollTest {
             PayrollDay(monday.plusDays(it.toLong()), DayType.TRABAJADO, Shift.MANANA, minutes = 20)
         }
 
-        assertEquals(Money(1_000), calcularNomina(days, rates, december).grossTotal)
+        assertEquals(Money(1_000), calculate(days, rates, december).grossTotal)
     }
 
     @Test
@@ -161,8 +164,8 @@ class HourlyPayrollTest {
         val days = run(monday, 6, hours = 7.5)
 
         assertEquals(
-            calcularNomina(days, rates, december),
-            calcularNomina(days.reversed(), rates, december)
+            calculate(days, rates, december),
+            calculate(days.reversed(), rates, december)
         )
     }
 }

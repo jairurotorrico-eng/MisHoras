@@ -13,6 +13,7 @@ import java.math.BigDecimal
 value class Money(val cents: Long) {
 
     operator fun plus(other: Money) = Money(cents + other.cents)
+    operator fun minus(other: Money) = Money(cents - other.cents)
 
     // 148591 -> "1.485,91 €"
     fun toText(): String {
