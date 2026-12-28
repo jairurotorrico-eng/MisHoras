@@ -1,0 +1,309 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "d0a6933c7b34b2fa641df1583c842cee",
+    "entities": [
+      {
+        "tableName": "work_days",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`date` TEXT NOT NULL, `didWork` INTEGER NOT NULL, `shift` TEXT, `hours` REAL NOT NULL, `isHoliday` INTEGER NOT NULL, `isFullExtraDay` INTEGER NOT NULL, `formationHours` REAL NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`date`))",
+        "fields": [
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "didWork",
+            "columnName": "didWork",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "shift",
+            "columnName": "shift",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "hours",
+            "columnName": "hours",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isHoliday",
+            "columnName": "isHoliday",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isFullExtraDay",
+            "columnName": "isFullExtraDay",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "formationHours",
+            "columnName": "formationHours",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "date"
+          ]
+        }
+      },
+      {
+        "tableName": "salary_rates",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `baseSalary` REAL NOT NULL, `managementPlus` REAL NOT NULL, `monthlyComplement` REAL NOT NULL, `extraHourPrice` REAL NOT NULL, `nightPlusPerHour` REAL NOT NULL, `sundayPlus` REAL NOT NULL, `festivoPlusPerHour` REAL NOT NULL, `formationHourPrice` REAL NOT NULL, `irpfPercent` REAL NOT NULL, `socialSecurityPercent` REAL NOT NULL, `standardDayHours` INTEGER NOT NULL, `maxWeeklyHours` INTEGER NOT NULL, `nightStartHour` INTEGER NOT NULL, `nightEndHour` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "baseSalary",
+            "columnName": "baseSalary",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "managementPlus",
+            "columnName": "managementPlus",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "monthlyComplement",
+            "columnName": "monthlyComplement",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "extraHourPrice",
+            "columnName": "extraHourPrice",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightPlusPerHour",
+            "columnName": "nightPlusPerHour",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sundayPlus",
+            "columnName": "sundayPlus",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "festivoPlusPerHour",
+            "columnName": "festivoPlusPerHour",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "formationHourPrice",
+            "columnName": "formationHourPrice",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "irpfPercent",
+            "columnName": "irpfPercent",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "socialSecurityPercent",
+            "columnName": "socialSecurityPercent",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "standardDayHours",
+            "columnName": "standardDayHours",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxWeeklyHours",
+            "columnName": "maxWeeklyHours",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightStartHour",
+            "columnName": "nightStartHour",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightEndHour",
+            "columnName": "nightEndHour",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "shift_pattern",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `anchorWeekMonday` TEXT NOT NULL, `anchorShift` TEXT NOT NULL, `activeShifts` TEXT NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anchorWeekMonday",
+            "columnName": "anchorWeekMonday",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "anchorShift",
+            "columnName": "anchorShift",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "activeShifts",
+            "columnName": "activeShifts",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "holidays",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`date` TEXT NOT NULL, `name` TEXT NOT NULL, `scope` TEXT NOT NULL, PRIMARY KEY(`date`))",
+        "fields": [
+          {
+            "fieldPath": "date",
+            "columnName": "date",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scope",
+            "columnName": "scope",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "date"
+          ]
+        }
+      },
+      {
+        "tableName": "pay_rates",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`validFrom` TEXT NOT NULL, `payMode` TEXT NOT NULL, `hourPrice` INTEGER, `monthlySalaryCents` INTEGER, `extraHourPrice` INTEGER NOT NULL, `nightPlusMode` TEXT NOT NULL, `nightPlusAmount` INTEGER, `weeklyMinutes` INTEGER NOT NULL, `dailyMinutes` INTEGER NOT NULL, `holidaysPaidAsExtra` INTEGER NOT NULL, PRIMARY KEY(`validFrom`))",
+        "fields": [
+          {
+            "fieldPath": "validFrom",
+            "columnName": "validFrom",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "payMode",
+            "columnName": "payMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hourPrice",
+            "columnName": "hourPrice",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "monthlySalaryCents",
+            "columnName": "monthlySalaryCents",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "extraHourPrice",
+            "columnName": "extraHourPrice",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightPlusMode",
+            "columnName": "nightPlusMode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nightPlusAmount",
+            "columnName": "nightPlusAmount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "weeklyMinutes",
+            "columnName": "weeklyMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dailyMinutes",
+            "columnName": "dailyMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "holidaysPaidAsExtra",
+            "columnName": "holidaysPaidAsExtra",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "validFrom"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd0a6933c7b34b2fa641df1583c842cee')"
+    ]
+  }
+}

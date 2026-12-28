@@ -111,6 +111,13 @@ Neto, IRPF, Seguridad Social, otros importes fijos, plus de domingo, formación,
 - Los meses sin ningún día apuntado no muestran sueldo: con sueldo fijo saldría entero aunque aún no se usara la app.
 - Commit: `Use new payroll calculation in summary screens`
 
+### Antes del paso 8 - Protección de datos
+- Icono de otro color para "MisHoras Beta", para no confundirla con "MisHoras".
+- Test automático de migraciones: una base antigua con datos se actualiza y se comprueba que no se pierde nada. Necesita emulador o móvil.
+- Commits:
+  - `Give the beta its own icon color`
+  - `Add database migration tests`
+
 ### Paso 8 - Detalle del día
 - Migración v3 -> v4 de `work_days`: tipo de día, minutos y "se paga como extra". Los días existentes se convierten.
 - Selector: trabajado, libre, vacaciones, baja.
@@ -144,9 +151,10 @@ Neto, IRPF, Seguridad Social, otros importes fijos, plus de domingo, formación,
 - [x] 2. Modelo
 - [x] 3. Cálculo por horas
 - [x] 4. Sueldo fijo, tarifas con fecha y vista previa
-- [ ] 5. Guardar tarifas
+- [x] 5. Guardar tarifas
 - [ ] 6. Pantalla "Tu sueldo"
 - [ ] 7. Home, Calendario e Historial
+- [ ] Antes del 8. Icono de la Beta y test de migraciones
 - [ ] 8. Detalle del día
 - [ ] 9. Limpieza
 - [ ] 10. Bienvenida y cierre

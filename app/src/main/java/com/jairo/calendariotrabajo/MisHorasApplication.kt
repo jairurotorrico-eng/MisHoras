@@ -4,6 +4,7 @@ import android.app.Application
 import com.jairo.calendariotrabajo.data.db.AppDatabase
 import com.jairo.calendariotrabajo.data.preferences.AppPreferences
 import com.jairo.calendariotrabajo.data.repository.HolidayRepository
+import com.jairo.calendariotrabajo.data.repository.PayRatesRepository
 import com.jairo.calendariotrabajo.data.repository.SalaryRatesRepository
 import com.jairo.calendariotrabajo.data.repository.ShiftPatternRepository
 import com.jairo.calendariotrabajo.data.repository.WorkDayRepository
@@ -32,6 +33,10 @@ class MisHorasApplication : Application() {
 
     val salaryRatesRepository: SalaryRatesRepository by lazy {
         SalaryRatesRepository(database.salaryRatesDao())
+    }
+
+    val payRatesRepository: PayRatesRepository by lazy {
+        PayRatesRepository(database.payRatesDao())
     }
 
     val shiftPatternRepository: ShiftPatternRepository by lazy {

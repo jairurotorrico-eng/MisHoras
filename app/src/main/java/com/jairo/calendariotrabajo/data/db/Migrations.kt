@@ -17,3 +17,26 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         )
     }
 }
+
+// v2 -> v3: tabla nueva para las tarifas con fecha. Solo añade: los días apuntados y las
+// tarifas antiguas (salary_rates) se quedan como estaban.
+// El texto tiene que ser idéntico al que genera Room; lo comprueba PayRatesStorageTest.
+internal const val CREATE_PAY_RATES =
+    "CREATE TABLE IF NOT EXISTS `pay_rates` (" +
+        "`validFrom` TEXT NOT NULL, " +
+        "`payMode` TEXT NOT NULL, " +
+        "`hourPrice` INTEGER, " +
+        "`monthlySalaryCents` INTEGER, " +
+        "`extraHourPrice` INTEGER NOT NULL, " +
+        "`nightPlusMode` TEXT NOT NULL, " +
+        "`nightPlusAmount` INTEGER, " +
+        "`weeklyMinutes` INTEGER NOT NULL, " +
+        "`dailyMinutes` INTEGER NOT NULL, " +
+        "`holidaysPaidAsExtra` INTEGER NOT NULL, " +
+        "PRIMARY KEY(`validFrom`))"
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(CREATE_PAY_RATES)
+    }
+}

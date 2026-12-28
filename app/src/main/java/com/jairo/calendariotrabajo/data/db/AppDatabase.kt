@@ -6,10 +6,12 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.jairo.calendariotrabajo.data.db.dao.HolidayDao
+import com.jairo.calendariotrabajo.data.db.dao.PayRatesDao
 import com.jairo.calendariotrabajo.data.db.dao.SalaryRatesDao
 import com.jairo.calendariotrabajo.data.db.dao.ShiftPatternDao
 import com.jairo.calendariotrabajo.data.db.dao.WorkDayDao
 import com.jairo.calendariotrabajo.data.db.entity.HolidayEntity
+import com.jairo.calendariotrabajo.data.db.entity.PayRatesEntity
 import com.jairo.calendariotrabajo.data.db.entity.SalaryRatesEntity
 import com.jairo.calendariotrabajo.data.db.entity.ShiftPatternEntity
 import com.jairo.calendariotrabajo.data.db.entity.WorkDayEntity
@@ -21,10 +23,11 @@ import com.jairo.calendariotrabajo.data.db.entity.WorkDayEntity
         WorkDayEntity::class,
         SalaryRatesEntity::class,
         ShiftPatternEntity::class,
-        HolidayEntity::class
+        HolidayEntity::class,
+        PayRatesEntity::class
     ],
-    version = 2,
-    exportSchema = false
+    version = 3,
+    exportSchema = true //Guarda la estructura de cada versión en app/schemas
 )
 
 //Exponemos las DAOS como funciones abstractas
@@ -35,6 +38,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun salaryRatesDao(): SalaryRatesDao
     abstract fun shiftPatternDao(): ShiftPatternDao
     abstract fun holidayDao(): HolidayDao
+    abstract fun payRatesDao(): PayRatesDao
 
     //IMPORTANTE!
     //Abrir una base de datos es pesado, por eso debemos de asegurarnos de abrir una instancia nueva cada vez que lo necesitamos. Una sola instancia compartida para toda la app
@@ -48,7 +52,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "mishoras.db"
-                ).addMigrations(MIGRATION_1_2)
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build().also { INSTANCE = it } //also es una funcion scope (ámbito) de kotlin, coge el objeto que tiene delante, el cual ajecuta dentro de {} como it y luego devuelve el mismo objeto sin modificarlo
             }                                    //Aquí se usa como un atajo para "de paso que construyo la base de datos, aprovecho para guardarla en INSTANCE, y
                                             // luego sigo devolviendo la base de datos como resultado de la función"

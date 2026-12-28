@@ -36,6 +36,11 @@ android {
     }
 }
 
+// Dónde guarda Room la estructura de cada versión de la base de datos.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
