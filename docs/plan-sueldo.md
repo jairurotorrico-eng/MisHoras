@@ -140,7 +140,7 @@ Neto, IRPF, Seguridad Social, otros importes fijos, plus de domingo, formación,
 ## Estado
 
 - [x] 1. Rama y plan
-- [ ] 2. Modelo
+- [x] 2. Modelo
 - [ ] 3. Cálculo por horas
 - [ ] 4. Sueldo fijo, tarifas con fecha y vista previa
 - [ ] 5. Guardar tarifas
