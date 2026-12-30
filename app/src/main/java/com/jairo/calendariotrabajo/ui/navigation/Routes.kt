@@ -8,7 +8,7 @@ object Routes {
     const val CALENDAR = "calendar"
     const val HISTORY = "history"
     const val SETTINGS = "settings"
-    const val RATES = "settings/rates"
+    const val SALARY = "settings/salary"
     const val SETTINGS_PATTERN = "settings/pattern"
     const val ONBOARDING = "onboarding"
 

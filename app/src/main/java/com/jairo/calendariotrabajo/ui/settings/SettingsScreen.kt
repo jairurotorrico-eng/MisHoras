@@ -54,7 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun SettingsScreen(
     viewModel: SettingsViewModel,
     onBack: () -> Unit,
-    onNavigateToRates: () -> Unit,
+    onNavigateToSalary: () -> Unit,
     onNavigateToPattern: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -87,9 +87,9 @@ fun SettingsScreen(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             SettingsRow(
                 icon = Icons.Outlined.Payments,
-                title = "Tarifas y sueldo",
-                subtitle = "Salario base, pluses y horas extra",
-                onClick = onNavigateToRates
+                title = "Tu sueldo",
+                subtitle = "Cómo cobras, horas extra y plus de noche",
+                onClick = onNavigateToSalary
             )
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             SettingsRow(

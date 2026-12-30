@@ -20,4 +20,6 @@ class PayRatesRepository(private val payRatesDao: PayRatesDao) {
 
     // Si ya hay una tarifa con la misma fecha, la sustituye.
     suspend fun save(rates: PayRates) = payRatesDao.upsert(rates.toEntity())
+
+    suspend fun delete(rates: PayRates) = payRatesDao.delete(rates.toEntity())
 }

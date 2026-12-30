@@ -152,7 +152,7 @@ Neto, IRPF, Seguridad Social, otros importes fijos, plus de domingo, formación,
 - [x] 3. Cálculo por horas
 - [x] 4. Sueldo fijo, tarifas con fecha y vista previa
 - [x] 5. Guardar tarifas
-- [ ] 6. Pantalla "Tu sueldo"
+- [x] 6. Pantalla "Tu sueldo"
 - [ ] 7. Home, Calendario e Historial
 - [ ] Antes del 8. Icono de la Beta y test de migraciones
 - [ ] 8. Detalle del día

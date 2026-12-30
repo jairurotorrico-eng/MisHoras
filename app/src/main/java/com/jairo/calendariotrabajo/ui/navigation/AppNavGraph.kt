@@ -26,8 +26,8 @@ import com.jairo.calendariotrabajo.ui.home.HomeScreen
 import com.jairo.calendariotrabajo.ui.home.HomeViewModel
 import com.jairo.calendariotrabajo.ui.onboarding.OnboardingScreen
 import com.jairo.calendariotrabajo.ui.onboarding.OnboardingViewModel
-import com.jairo.calendariotrabajo.ui.settings.RatesEditScreen
-import com.jairo.calendariotrabajo.ui.settings.RatesEditViewModel
+import com.jairo.calendariotrabajo.ui.settings.SalarySetupScreen
+import com.jairo.calendariotrabajo.ui.settings.SalarySetupViewModel
 import com.jairo.calendariotrabajo.ui.settings.SettingsScreen
 import com.jairo.calendariotrabajo.ui.settings.SettingsViewModel
 import com.jairo.calendariotrabajo.ui.settings.ShiftPatternEditScreen
@@ -109,7 +109,7 @@ fun AppNavGraph(
             SettingsScreen(
                 viewModel = settingsViewModel,
                 onBack = { navController.popBackStack() },
-                onNavigateToRates = { navController.navigate(Routes.RATES) },
+                onNavigateToSalary = { navController.navigate(Routes.SALARY) },
                 onNavigateToPattern = { navController.navigate(Routes.SETTINGS_PATTERN) }
             )
         }
@@ -128,12 +128,12 @@ fun AppNavGraph(
             )
         }
 
-        composable(Routes.RATES) {
-            val ratesViewModel: RatesEditViewModel = viewModel(
-                factory = RatesEditViewModel.factory(app.salaryRatesRepository)
+        composable(Routes.SALARY) {
+            val salaryViewModel: SalarySetupViewModel = viewModel(
+                factory = SalarySetupViewModel.factory(app.payRatesRepository)
             )
-            RatesEditScreen(
-                viewModel = ratesViewModel,
+            SalarySetupScreen(
+                viewModel = salaryViewModel,
                 onBack = { navController.popBackStack() }
             )
         }
